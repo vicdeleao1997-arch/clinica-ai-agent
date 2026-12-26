@@ -18,3 +18,10 @@ def buscar(pergunta: str, chunks: list[str], top: int = 3) -> list[str]:
     termos = set(re.findall(r"\w+", pergunta.lower()))
     pontuados = [(len(termos & set(re.findall(r"\w+", c.lower()))), c) for c in chunks]
     return [c for pontos, c in sorted(pontuados, reverse=True) if pontos > 0][:top]
+
+import math
+def cosseno(a: list[float], b: list[float]) -> float:
+    """Similaridade de cosseno: 1 = mesmo significado, 0 = nada a ver."""
+    produto = sum(x * y for x, y in zip(a, b))
+    norma = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    return produto / norma if norma else 0.0

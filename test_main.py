@@ -38,3 +38,9 @@ def test_chunking_e_busca():
     chunks = chunk_text(doc)
     assert len(chunks) >= 2
     assert "R$ 250" in buscar("quanto custa a consulta?", chunks)[0]
+
+
+def test_cosseno():
+    from rag import cosseno
+    assert cosseno([1, 0], [1, 0]) == 1.0
+    assert cosseno([1, 0], [0, 1]) == 0.0
