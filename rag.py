@@ -1,0 +1,20 @@
+"""RAG simples: chunking + busca por palavras-chave (semana 2).
+Semana 4 troca a busca por embeddings + pgvector."""
+import re
+
+def chunk_text(text: str, max_words: int = 120) -> list[str]:
+    """Corta por parágrafos, juntando até max_words por pedaço."""
+    chunks, atual = [], []
+    for paragrafo in text.split("\n\n"):
+        palavras = paragrafo.split()
+        if len(atual) + len(palavras) > max_words and atual:
+            chunks.append(" ".join(atual)); atual = []
+        atual += palavras
+    if atual:
+        chunks.append(" ".join(atual))
+    return chunks
+
+def buscar(pergunta: str, chunks: list[str], top: int = 3) -> list[str]:
+    termos = set(re.findall(r"\w+", pergunta.lower()))
+    pontuados = [(len(termos & set(re.findall(r"\w+", c.lower()))), c) for c in chunks]
+    return [c for pontos, c in sorted(pontuados, reverse=True) if pontos > 0][:top]

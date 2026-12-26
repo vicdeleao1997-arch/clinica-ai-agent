@@ -30,3 +30,11 @@ def test_pergunta_curta():
 def test_temperatura_invalida():
     r = cliente.post("/perguntar", json={"pergunta": "quanto custa?", "temperatura": 3.0})
     assert r.status_code == 422
+
+
+def test_chunking_e_busca():
+    from rag import chunk_text, buscar
+    doc = "Consulta custa R$ 250.\n\n" + " ".join(["palavra"] * 300)
+    chunks = chunk_text(doc)
+    assert len(chunks) >= 2
+    assert "R$ 250" in buscar("quanto custa a consulta?", chunks)[0]
