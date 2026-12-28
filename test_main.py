@@ -44,3 +44,21 @@ def test_cosseno():
     from rag import cosseno
     assert cosseno([1, 0], [1, 0]) == 1.0
     assert cosseno([1, 0], [0, 1]) == 0.0
+
+
+def test_agente_propoe_e_humano_aprova():
+    from agent import Estado, aprovar, propor_horario
+
+    e = Estado(paciente="Ana", dia="sabado", hora="10h")
+    e = propor_horario(e, {("sabado", "10h"): True})
+    assert e.status == "aguardando_aprovacao"
+    e = aprovar(e, True)
+    assert e.status == "confirmado"
+
+
+def test_agente_sem_vaga_chama_humano():
+    from agent import Estado, propor_horario
+
+    e = Estado(paciente="Ana", dia="sabado", hora="10h")
+    e = propor_horario(e, {("sabado", "10h"): False})
+    assert e.status == "humano"
