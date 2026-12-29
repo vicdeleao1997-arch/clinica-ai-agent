@@ -1,4 +1,5 @@
 """Evals: dataset dourado com 50 casos. Medir antes de confiar."""
+import os
 import sys
 
 from agent import Estado, aprovar, propor_horario
@@ -32,6 +33,7 @@ def casos():
     return lista
 
 def rodar():
+    os.environ.pop("OPENAI_API_KEY", None)  # evals sao deterministicos e gratis
     ok = 0
     todos = casos()
     for nome, funcao, esperado in todos:

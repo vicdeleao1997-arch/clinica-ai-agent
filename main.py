@@ -1,18 +1,16 @@
-"""Aula 1 — API mínima de AI Engineer (FastAPI + Pydantic).
-
-Troque `chamar_modelo` pela chamada real ao provedor depois.
-A estrutura (validar -> logar -> tratar erro) é a mesma em produção.
-"""
+"""API do agente da clinica (FastAPI + Pydantic): validar, logar, tratar erro."""
 import logging
 import time
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-log = logging.getLogger("aula01")
+from modelo import chamar_modelo_real, tem_chave
 
-app = FastAPI(title="Aula 01 - API de IA")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger("clinica")
+
+app = FastAPI(title="clinica-ai-agent")
 
 
 class Pergunta(BaseModel):
@@ -26,7 +24,9 @@ class Resposta(BaseModel):
 
 
 def chamar_modelo(pergunta: str, temperatura: float) -> str:
-    """Stub: substituir pela API real (OpenAI/Anthropic/etc.)."""
+    """Modelo real com OPENAI_API_KEY no ambiente; sem chave, resposta simulada."""
+    if tem_chave():
+        return chamar_modelo_real(pergunta, temperatura)
     if "erro" in pergunta.lower():
         raise RuntimeError("provedor indisponível (simulado)")
     return f"[resposta simulada, temp={temperatura}] Você perguntou: {pergunta}"
