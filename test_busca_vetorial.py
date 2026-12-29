@@ -1,6 +1,7 @@
 """Embedding real e pgvector real, com o schema.sql do repo."""
 import json
 
+import numpy as np
 import pytest
 
 import busca_vetorial as bv
@@ -45,3 +46,18 @@ def test_pgvector_nao_fica_atras_da_busca_antiga():
     depois = r["depois_pgvector"]["total"]["acerto_3"]
     assert depois >= r["antes_palavra_chave"]["total"]["acerto_3"]
     assert depois >= r["antes_hibrida_tf"]["total"]["acerto_3"]
+
+
+def test_busca_igual_ao_calculo_exato_com_varias_clinicas(con):
+    """Regressao: com HNSW, trechos de outras clinicas tiravam o certo do top 3."""
+    docs = bv.documentos_exemplo()
+    for i in range(4):
+        bv.indexar(con, f"teste-vizinha-{i}", docs)
+    bv.indexar(con, "teste-a", docs)
+    perguntas = json.loads((bv.RAIZ / "dados/perguntas.json").read_text(encoding="utf-8"))
+    matriz = np.array([v.to_list() for v in bv.embeddings([d["trecho"] for d in docs])])
+    matriz /= np.linalg.norm(matriz, axis=1, keepdims=True)
+    for p in perguntas:
+        vetor = np.array(bv.embeddings([p["pergunta"]])[0].to_list())
+        exato = [docs[i]["fonte"] for i in np.argsort(-(matriz @ vetor))[:3]]
+        assert [x["fonte"] for x in bv.buscar(con, "teste-a", p["pergunta"])] == exato
