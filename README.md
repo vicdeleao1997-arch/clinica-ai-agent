@@ -1,30 +1,52 @@
 # clinica-ai-agent
 
-AI agent for clinics on WhatsApp: answers patients 24/7 with RAG over clinic documents, books appointments with human approval, and proves quality with measured evals. Portfolio project and MAYAA Studio product base.
+AI agent for clinics on WhatsApp. Answers patients 24/7 with RAG over clinic documents, books appointments only with human approval, controls model cost through a gateway, and proves quality with measured evals.
+
+Portfolio project and product base for MAYAA Studio.
 
 ## Problem
-39% of clinic contacts arrive while the clinic is closed (North Clinic CRM study, 46,547 contacts). Unanswered patients book elsewhere.
+39% of clinic contacts arrive while the clinic is closed (North Clinic CRM study, 46,547 contacts, 66 clinics). Unanswered patients book elsewhere.
 
-## What exists today
-- `main.py` FastAPI API with validation (422) and provider error handling (502)
-- `rag.py` chunking, keyword search and cosine similarity (embeddings + pgvector next)
-- `agent.py` booking agent: explicit state, tools, loop limit, human approval before confirming
-- `evals.py` measured evals, run before trusting a change
-- `Dockerfile` runs the same anywhere
+## Architecture
+```
+WhatsApp -> FastAPI (validation 422, provider error 502, logs, latency)
+         -> Supervisor (routes each message)
+              |- price question -> RAG chain (chunking, retrieval, citation)
+              |- booking        -> Agent (state, tools, loop limit,
+              |                          human approval before confirming)
+              '- anything else  -> Human handoff
+         -> LLM Gateway (daily budget, rate limit, provider failover)
+         -> Evals (golden dataset, measured before shipping)
+```
 
-## Metrics (measured)
-- Evals: 3/3 initial cases passing, run 2026-12-28 with `python3 evals.py`. Target: 50 golden cases. Target is not a result.
-- Tests: validation and agent tests in `test_main.py`.
+LangChain pattern: prompt, retriever and model as a chain (`chain.py`).
+LangGraph pattern: stateful flow with decision and human pause (`agent.py`, `supervisor.py`).
+
+## Files
+- `main.py` FastAPI API with Pydantic validation and provider error handling
+- `rag.py` chunking, keyword retrieval, cosine similarity
+- `chain.py` RAG chain returning answer, source and cited excerpt
+- `agent.py` booking agent: explicit state, tools, loop limit, human approval
+- `supervisor.py` routes to RAG, booking agent or human
+- `gateway.py` LLM gateway: daily budget, per-minute limit, failover
+- `evals.py` measured evals over a golden dataset
+- `test_main.py` 11 tests: API, RAG, agent, gateway, supervisor, citations
+
+## Metrics (measured, not promised)
+- Tests: 11 passing, run 2026-12-29 with `pytest -q`
+- Evals: 3/3 initial cases, run 2026-12-28 with `python3 evals.py`
+- Target: 50 golden cases. A target is not a result.
 
 ## Run
 ```bash
-docker build -t clinica-ai-agent .
-docker run -p 8000:8000 clinica-ai-agent
-# or locally
 pip install -r requirements.txt
 uvicorn main:app --reload
 python3 evals.py
+python3 supervisor.py
+# or
+docker build -t clinica-ai-agent .
+docker run -p 8000:8000 clinica-ai-agent
 ```
 
-## Roadmap
-Embeddings + pgvector, LangGraph, WhatsApp official API, calendar/CRM via MCP, cost per conversation measured.
+## Honest limits
+Model and WhatsApp calls are stubs today. Next steps: real embeddings with pgvector, LangGraph runtime, WhatsApp official API, calendar/CRM via MCP, cost per conversation measured in production.

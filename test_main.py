@@ -22,11 +22,6 @@ def test_pergunta_curta_rejeitada():
     assert r.status_code == 422
 
 
-def test_pergunta_curta():
-    r = cliente.post("/perguntar", json={"pergunta": "oi"})
-    assert r.status_code == 422
-
-
 def test_temperatura_invalida():
     r = cliente.post("/perguntar", json={"pergunta": "quanto custa?", "temperatura": 3.0})
     assert r.status_code == 422
@@ -62,3 +57,24 @@ def test_agente_sem_vaga_chama_humano():
     e = Estado(paciente="Ana", dia="sabado", hora="10h")
     e = propor_horario(e, {("sabado", "10h"): False})
     assert e.status == "humano"
+
+
+def test_gateway_failover_e_orcamento():
+    from gateway import Gateway, _cai, _responde
+    gw = Gateway([("a", _cai, 0.01), ("b", _responde, 0.02)], orcamento_dia=0.02)
+    r = gw.chamar("oi")
+    assert r["ok"] and r["provedor"] == "b"
+    assert gw.chamar("de novo")["ok"] is False
+
+
+def test_supervisor_roteia():
+    from supervisor import supervisor
+    assert supervisor("quanto custa?")["agente"] == "rag"
+    assert supervisor("quero agendar sabado")["status"] == "aguardando_aprovacao"
+    assert supervisor("preciso de ajuda")["agente"] == "humano"
+
+
+def test_chain_cita_fonte():
+    from chain import chain
+    r = chain("quanto custa a consulta?")
+    assert r["fonte"] and "250" in r["trecho"]
