@@ -34,8 +34,7 @@ LangGraph pattern: stateful flow with decision and human pause (`agent.py`, `sup
 
 ## Metrics (measured, not promised)
 - Tests: 11 passing, run 2026-12-29 with `pytest -q`
-- Evals: 3/3 initial cases, run 2026-12-28 with `python3 evals.py`
-- Target: 50 golden cases. A target is not a result.
+- Evals: 50/50 golden cases, run 2026-12-29 with `python3 evals.py`
 
 ## Run
 ```bash
@@ -49,4 +48,4 @@ docker run -p 8000:8000 clinica-ai-agent
 ```
 
 ## Honest limits
-Model and WhatsApp calls are stubs today. Next steps: real embeddings with pgvector, LangGraph runtime, WhatsApp official API, calendar/CRM via MCP, cost per conversation measured in production.
+WhatsApp is a stub today. `modelo.py` calls a real model when OPENAI_API_KEY is set, explicit stub otherwise. Embeddings are TF vectors with hybrid search today; `schema.sql` is the pgvector design for production. Next: LangGraph runtime, WhatsApp official API, calendar/CRM via MCP.
