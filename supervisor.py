@@ -8,7 +8,7 @@ def supervisor(mensagem: str) -> dict:
         return {"agente": "rag", **chain(mensagem)}
     if "agendar" in texto or "sabado" in texto or "horario" in texto:
         estado = Estado(paciente="paciente", dia="sabado", hora="10:00")
-        propor_horario(estado, {"sabado": ["10:00"]})
+        propor_horario(estado, {("sabado", "10:00"): True})
         return {"agente": "agenda", "status": estado.status}
     return {"agente": "humano", "status": "encaminhado"}
 
