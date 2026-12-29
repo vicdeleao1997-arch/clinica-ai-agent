@@ -27,7 +27,7 @@ Measured on 2026-12-29. Machine: Windows 11, Ryzen 7 5800X, 32 GB RAM, RTX 5060 
 ### Tests and evals
 | What | Result | Command |
 |---|---|---|
-| Tests | 40 passed | `python -m pytest -q` |
+| Tests | 41 passed | `python -m pytest -q` |
 | Evals | 50/50 | `python evals.py` |
 
 The 50 evals cover 20 distinct cases; the rest are repeats. They check routing, approval and failover rules, not the quality of model text.
@@ -38,8 +38,8 @@ Same 40 questions, same 30 passages, k = 3. Command: `python medir_busca.py`. Ra
 | Search | Hit@1 | Hit@3 | Same words, hit@3 | Paraphrase, hit@3 | MRR@3 | Median time |
 |---|---|---|---|---|---|---|
 | Before: keyword | 20/40 | 25/40 | 20/20 | 5/20 | 0.55 | 0.2 ms |
-| Before: keyword + TF vector | 20/40 | 22/40 | 19/20 | 3/20 | 0.525 | 4.58 ms |
-| After: embeddings + pgvector | 27/40 | 33/40 | 20/20 | 13/20 | 0.738 | 4.3 ms |
+| Before: keyword + TF vector | 20/40 | 22/40 | 19/20 | 3/20 | 0.525 | 5.66 ms |
+| After: embeddings + pgvector | 24/40 | 31/40 | 19/20 | 12/20 | 0.675 | 4.7 ms |
 
 Embeddings find more, mostly on paraphrases, and take longer than keyword search. They still miss 7 of 20 paraphrases. The questions were written for this project, so this is a small internal test, not a public benchmark.
 
@@ -48,7 +48,7 @@ Embedding: `paraphrase-multilingual-MiniLM-L12-v2`, on CPU through fastembed. Da
 ### Model calls
 | Model | Calls | Median | p95 | Tokens in / out | Cost |
 |---|---|---|---|---|---|
-| Local model `qwen3:4b-instruct` (Ollama, GPU) | 10 | 125.4 ms | 195.0 ms | 667 / 142 | no price per token |
+| Local model `qwen3:4b-instruct` (Ollama, GPU) | 10 | 116.5 ms | 175.3 ms | 667 / 129 | no price per token |
 | Paid API `gpt-6-luna` | not measured yet | | | | |
 
 Command: `python medir_modelo.py --local qwen3:4b-instruct`. Raw data: [resultados/modelo_local.json](resultados/modelo_local.json). One warm-up call runs first and is left out. With 10 calls, p95 is the slowest one.

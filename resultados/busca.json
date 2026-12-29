@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-29T09:34:20-03:00",
+  "quando": "2026-12-29T09:40:05-03:00",
   "maquina": "Windows-11-10.0.26300-SP0",
   "k": 3,
   "trechos": 30,
@@ -63,7 +63,7 @@
       "acerto_3": 3,
       "mrr_3": 0.125
     },
-    "mediana_ms": 4.58,
+    "mediana_ms": 5.66,
     "fora_do_top": [
       "como é o preparo do ultrassom abdominal?",
       "dá pra parcelar?",
@@ -88,30 +88,32 @@
   "depois_pgvector": {
     "total": {
       "n": 40,
-      "acerto_1": 27,
-      "acerto_3": 33,
-      "mrr_3": 0.738
+      "acerto_1": 24,
+      "acerto_3": 31,
+      "mrr_3": 0.675
     },
     "literal": {
       "n": 20,
-      "acerto_1": 18,
-      "acerto_3": 20,
-      "mrr_3": 0.942
+      "acerto_1": 17,
+      "acerto_3": 19,
+      "mrr_3": 0.892
     },
     "parafrase": {
       "n": 20,
-      "acerto_1": 9,
-      "acerto_3": 13,
-      "mrr_3": 0.533
+      "acerto_1": 7,
+      "acerto_3": 12,
+      "mrr_3": 0.458
     },
-    "mediana_ms": 4.3,
+    "mediana_ms": 4.7,
     "fora_do_top": [
+      "como faço a renovação de receita?",
       "dá pra parcelar?",
+      "minha filha de 16 pode ir sozinha?",
       "onde vejo o que deu nos meus exames?",
       "quero checar o coração, demora?",
       "acabou meu remédio de pressão, preciso de outra prescrição",
-      "preciso de um papel pra justificar a falta no trabalho",
       "consigo falar com o médico sem sair de casa?",
+      "meu bebê está com febre, tem médico de criança?",
       "ando muito ansiosa, queria fazer terapia"
     ]
   }

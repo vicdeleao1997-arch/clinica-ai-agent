@@ -1,28 +1,28 @@
 {
-  "quando": "2026-12-29T09:34:30-03:00",
+  "quando": "2026-12-29T09:40:18-03:00",
   "modelo": "qwen3:4b-instruct",
   "chamadas": 10,
   "maquina": "Windows-11-10.0.26300-SP0",
-  "mediana_ms": 125.4,
-  "p95_ms": 195.0,
+  "mediana_ms": 116.5,
+  "p95_ms": 175.3,
   "tokens_entrada": 667,
-  "tokens_saida": 142,
+  "tokens_saida": 129,
   "custo_total_usd": null,
   "preco_lido_em": "2026-12-29",
   "linhas": [
     {
       "pergunta": "quanto custa a consulta?",
       "resposta": "Custa 250 reais.",
-      "ms": 109.3,
+      "ms": 169.3,
       "tokens_entrada": 67,
-      "tokens_cache": 48,
+      "tokens_cache": 3,
       "tokens_saida": 10,
       "custo_usd": null
     },
     {
       "pergunta": "voces atendem sabado?",
       "resposta": "Atendemos de segunda a sabado, das 9h as 18h.",
-      "ms": 191.1,
+      "ms": 172.7,
       "tokens_entrada": 69,
       "tokens_cache": 48,
       "tokens_saida": 20,
@@ -31,7 +31,7 @@
     {
       "pergunta": "aceita pix?",
       "resposta": "Aceitamos Pix e cartao.",
-      "ms": 99.2,
+      "ms": 88.2,
       "tokens_entrada": 65,
       "tokens_cache": 48,
       "tokens_saida": 9,
@@ -40,7 +40,7 @@
     {
       "pergunta": "que horas abre?",
       "resposta": "Abre das 9h as 18h.",
-      "ms": 130.9,
+      "ms": 119.6,
       "tokens_entrada": 65,
       "tokens_cache": 48,
       "tokens_saida": 13,
@@ -49,7 +49,7 @@
     {
       "pergunta": "posso pagar com cartao?",
       "resposta": "Sim, aceitamos cartão.",
-      "ms": 98.6,
+      "ms": 87.6,
       "tokens_entrada": 68,
       "tokens_cache": 48,
       "tokens_saida": 9,
@@ -57,17 +57,17 @@
     },
     {
       "pergunta": "atende domingo?",
-      "resposta": "Atendemos de segunda a sabado, das 9h as 18h.",
-      "ms": 195.0,
+      "resposta": "Não atendemos domingo.",
+      "ms": 72.9,
       "tokens_entrada": 65,
       "tokens_cache": 48,
-      "tokens_saida": 20,
+      "tokens_saida": 7,
       "custo_usd": null
     },
     {
       "pergunta": "ate que horas funciona?",
       "resposta": "Atendemos de segunda a sabado, das 9h as 18h.",
-      "ms": 191.6,
+      "ms": 175.3,
       "tokens_entrada": 66,
       "tokens_cache": 48,
       "tokens_saida": 20,
@@ -76,7 +76,7 @@
     {
       "pergunta": "qual o valor da consulta?",
       "resposta": "A consulta custa 250 reais.",
-      "ms": 119.9,
+      "ms": 113.5,
       "tokens_entrada": 67,
       "tokens_cache": 48,
       "tokens_saida": 12,
@@ -85,7 +85,7 @@
     {
       "pergunta": "aceita dinheiro?",
       "resposta": "Aceitamos Pix e cartão.",
-      "ms": 95.3,
+      "ms": 88.7,
       "tokens_entrada": 65,
       "tokens_cache": 48,
       "tokens_saida": 9,
@@ -94,7 +94,7 @@
     {
       "pergunta": "quais dias voces atendem?",
       "resposta": "Atendemos de segunda a sabado, das 9h as 18h.",
-      "ms": 172.2,
+      "ms": 174.6,
       "tokens_entrada": 70,
       "tokens_cache": 48,
       "tokens_saida": 20,
@@ -102,5 +102,5 @@
     }
   ],
   "tipo": "modelo local",
-  "aquecimento_ms": 174.6
+  "aquecimento_ms": 2231.5
 }
