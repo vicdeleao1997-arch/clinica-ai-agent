@@ -12,7 +12,6 @@ import psycopg
 from pgvector import Vector
 from pgvector.psycopg import register_vector
 
-os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 RAIZ = Path(__file__).parent

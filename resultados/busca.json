@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-29T09:28:55-03:00",
+  "quando": "2026-12-29T09:34:20-03:00",
   "maquina": "Windows-11-10.0.26300-SP0",
   "k": 3,
   "trechos": 30,
@@ -25,7 +25,7 @@
       "acerto_3": 5,
       "mrr_3": 0.158
     },
-    "mediana_ms": 0.21,
+    "mediana_ms": 0.2,
     "fora_do_top": [
       "dá pra parcelar?",
       "vocês abrem no domingo?",
@@ -63,7 +63,7 @@
       "acerto_3": 3,
       "mrr_3": 0.125
     },
-    "mediana_ms": 5.96,
+    "mediana_ms": 4.58,
     "fora_do_top": [
       "como é o preparo do ultrassom abdominal?",
       "dá pra parcelar?",
@@ -104,7 +104,7 @@
       "acerto_3": 13,
       "mrr_3": 0.533
     },
-    "mediana_ms": 4.37,
+    "mediana_ms": 4.3,
     "fora_do_top": [
       "dá pra parcelar?",
       "onde vejo o que deu nos meus exames?",
