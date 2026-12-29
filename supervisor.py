@@ -9,11 +9,19 @@ def sem_acento(texto: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", texto.lower())
                    if not unicodedata.combining(c))
 
-def supervisor(mensagem: str) -> dict:
+def rotear(mensagem: str) -> str:
     texto = sem_acento(mensagem)
     if "preco" in texto or "custa" in texto or "valor" in texto:
-        return {"agente": "rag", **chain(mensagem)}
+        return "rag"
     if "agendar" in texto or "sabado" in texto or "horario" in texto:
+        return "agenda"
+    return "humano"
+
+def supervisor(mensagem: str) -> dict:
+    rota = rotear(mensagem)
+    if rota == "rag":
+        return {"agente": "rag", **chain(mensagem)}
+    if rota == "agenda":
         estado = Estado(paciente="paciente", dia="sabado", hora="10:00")
         propor_horario(estado, {("sabado", "10:00"): True})
         return {"agente": "agenda", "status": estado.status}

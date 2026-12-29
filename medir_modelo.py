@@ -67,11 +67,17 @@ def main() -> int:
         print("OPENAI_API_KEY ausente no ambiente: nada foi medido.", file=sys.stderr)
         return 2
     try:
+        if args.local:  # carregar o modelo na placa nao conta como chamada
+            inicio = time.perf_counter()
+            modelo.chamar("oi")
+            aquecimento = round((time.perf_counter() - inicio) * 1000, 1)
         r = medir(args.chamadas)
     except RuntimeError as exc:
         print(f"Medicao interrompida: {exc}", file=sys.stderr)
         return 1
     r["tipo"] = "modelo local" if args.local else "API paga"
+    if args.local:
+        r["aquecimento_ms"] = aquecimento
     pasta = Path("resultados")
     pasta.mkdir(exist_ok=True)
     destino = pasta / ("modelo_local.json" if args.local else "modelo_api.json")

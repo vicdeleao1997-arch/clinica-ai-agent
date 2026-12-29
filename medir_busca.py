@@ -73,8 +73,9 @@ if __name__ == "__main__":
     destino.parent.mkdir(exist_ok=True)
     destino.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"k={K} | {r['trechos']} trechos | Postgres {r['postgres']} | pgvector {r['pgvector']}")
+    print(f"{'':20}{'acerto@1':>10}{'acerto@3':>10}{'literal':>10}{'parafrase':>11}{'MRR@3':>8}{'mediana':>10}")
     for nome in ("antes_palavra_chave", "antes_hibrida_tf", "depois_pgvector"):
         x = r[nome]
-        print(f"{nome:20} acerto@1 {x['total']['acerto_1']}/40 | acerto@{K} {x['total'][f'acerto_{K}']}/40"
-              f" | literal {x['literal'][f'acerto_{K}']}/20 | parafrase {x['parafrase'][f'acerto_{K}']}/20"
-              f" | MRR@{K} {x['total'][f'mrr_{K}']} | mediana {x['mediana_ms']} ms")
+        t, chave = x["total"], f"acerto_{K}"
+        print(f"{nome:20}{t['acerto_1']:>7}/40{t[chave]:>7}/40{x['literal'][chave]:>7}/20"
+              f"{x['parafrase'][chave]:>8}/20{t[f'mrr_{K}']:>8}{x['mediana_ms']:>7} ms")
