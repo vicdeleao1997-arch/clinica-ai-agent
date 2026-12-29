@@ -78,3 +78,15 @@ def test_chain_cita_fonte():
     from chain import chain
     r = chain("quanto custa a consulta?")
     assert r["fonte"] and "250" in r["trecho"]
+
+
+def test_supervisor_entende_acento():
+    from supervisor import supervisor
+    assert supervisor("Qual o PREÇO?")["agente"] == "rag"
+    assert supervisor("tem horário no sábado?")["agente"] == "agenda"
+
+
+def test_evals_todos_verdes():
+    import evals
+    acertos, total = evals.rodar()
+    assert acertos == total == 50

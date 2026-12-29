@@ -1,4 +1,6 @@
 """Evals: dataset dourado com 50 casos. Medir antes de confiar."""
+import sys
+
 from agent import Estado, aprovar, propor_horario
 from gateway import Gateway, _cai, _responde
 from supervisor import supervisor
@@ -37,8 +39,11 @@ def rodar():
         ok += passou
         if not passou:
             print(nome, "FALHOU")
-    print(f"acerto: {ok}/{len(todos)}")
+    distintos = len({c[0] if c[0].startswith("supervisor") else (c[0].split()[0], c[2])
+                     for c in todos})
+    print(f"acerto: {ok}/{len(todos)} ({distintos} casos distintos, o resto e repeticao)")
     return ok, len(todos)
 
 if __name__ == "__main__":
-    rodar()
+    acertos, total = rodar()
+    sys.exit(0 if acertos == total else 1)

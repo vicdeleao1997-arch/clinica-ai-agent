@@ -1,9 +1,16 @@
 """Supervisor: decide quem responde, nao faz tudo sozinho."""
+import unicodedata
+
 from chain import chain
 from agent import Estado, propor_horario
 
+def sem_acento(texto: str) -> str:
+    """Paciente escreve "preço" e "sábado": compara sem acento e sem caixa."""
+    return "".join(c for c in unicodedata.normalize("NFD", texto.lower())
+                   if not unicodedata.combining(c))
+
 def supervisor(mensagem: str) -> dict:
-    texto = mensagem.lower()
+    texto = sem_acento(mensagem)
     if "preco" in texto or "custa" in texto or "valor" in texto:
         return {"agente": "rag", **chain(mensagem)}
     if "agendar" in texto or "sabado" in texto or "horario" in texto:
