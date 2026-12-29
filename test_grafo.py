@@ -109,3 +109,18 @@ def test_api_pausa_e_retoma(monkeypatch, tmp_path):
     assert api.post("/aprovacao", json=decisao).status_code == 409
     main.atendimento().fechar()
     main.atendimento.cache_clear()
+
+
+def test_reserva_nao_se_perde_com_checkpoint_em_paralelo(tmp_path):
+    """Regressao: agenda e checkpointer na mesma conexao perdiam a reserva."""
+    raiz = Path(__file__).parent
+    codigo = ("import sys; from grafo import Atendimento, DIAS\n"
+              "a = Atendimento(sys.argv[1]); n = 0\n"
+              "for d in DIAS:\n"
+              "  for h in range(24):\n"
+              "    c = f'{d}{h}'; a.enviar(c, 'Ana', f'agendar {d} {h}h')\n"
+              "    n += a.decidir(c, True, 'recepcao')['status'] == 'confirmado'\n"
+              "print(n, a.agenda.total())")
+    p = subprocess.run([sys.executable, "-c", codigo, str(tmp_path / "x.sqlite")], cwd=raiz,
+                       capture_output=True, text=True, timeout=120)
+    assert p.stdout.split() == ["144", "144"], p.stderr[-500:]

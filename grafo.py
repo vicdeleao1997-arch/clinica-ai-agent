@@ -11,6 +11,7 @@ import argparse
 import operator
 import re
 import sqlite3
+import threading
 from pathlib import Path
 from typing import Annotated, TypedDict
 
@@ -39,27 +40,33 @@ class Conversa(TypedDict, total=False):
 class Agenda:
     """Agenda ficticia em SQLite. A chave primaria impede reserva dupla."""
 
-    def __init__(self, con: sqlite3.Connection):
-        self.con = con
-        con.execute("""CREATE TABLE IF NOT EXISTS reservas (
+    def __init__(self, arquivo: str | Path):
+        # Conexao propria: o LangGraph grava checkpoint em outra thread, e dividir
+        # a conexao misturaria as transacoes dos dois.
+        self.con = sqlite3.connect(str(arquivo), check_same_thread=False, timeout=30)
+        self.trava = threading.Lock()
+        self.con.execute("""CREATE TABLE IF NOT EXISTS reservas (
             dia TEXT, hora TEXT, paciente TEXT, conversa TEXT, PRIMARY KEY (dia, hora))""")
-        con.commit()
+        self.con.commit()
 
     def livre(self, dia: str, hora: str) -> bool:
-        return self.con.execute("SELECT 1 FROM reservas WHERE dia = ? AND hora = ?",
-                                (dia, hora)).fetchone() is None
+        with self.trava:
+            return self.con.execute("SELECT 1 FROM reservas WHERE dia = ? AND hora = ?",
+                                    (dia, hora)).fetchone() is None
 
     def reservar(self, dia: str, hora: str, paciente: str, conversa: str) -> bool:
         """True se a vaga e desta conversa. Repetir a mesma reserva nao duplica."""
-        with self.con:
-            self.con.execute("INSERT OR IGNORE INTO reservas VALUES (?, ?, ?, ?)",
-                             (dia, hora, paciente, conversa))
-        dono = self.con.execute("SELECT conversa FROM reservas WHERE dia = ? AND hora = ?",
-                                (dia, hora)).fetchone()
+        with self.trava:
+            with self.con:
+                self.con.execute("INSERT OR IGNORE INTO reservas VALUES (?, ?, ?, ?)",
+                                 (dia, hora, paciente, conversa))
+            dono = self.con.execute("SELECT conversa FROM reservas WHERE dia = ? AND hora = ?",
+                                    (dia, hora)).fetchone()
         return dono[0] == conversa
 
     def total(self) -> int:
-        return self.con.execute("SELECT count(*) FROM reservas").fetchone()[0]
+        with self.trava:
+            return self.con.execute("SELECT count(*) FROM reservas").fetchone()[0]
 
 
 def ler_horario(texto: str) -> tuple[str, str]:
@@ -72,8 +79,8 @@ def ler_horario(texto: str) -> tuple[str, str]:
 class Atendimento:
     def __init__(self, arquivo: str | Path):
         Path(arquivo).parent.mkdir(parents=True, exist_ok=True)
-        self.con = sqlite3.connect(str(arquivo), check_same_thread=False)
-        self.agenda = Agenda(self.con)
+        self.con = sqlite3.connect(str(arquivo), check_same_thread=False, timeout=30)
+        self.agenda = Agenda(arquivo)
         self.grafo = self._montar(SqliteSaver(self.con))
 
     def _montar(self, checkpointer):
@@ -158,6 +165,7 @@ class Atendimento:
         return self.estado(conversa)
 
     def fechar(self) -> None:
+        self.agenda.con.close()
         self.con.close()
 
 
