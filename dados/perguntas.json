@@ -1,0 +1,202 @@
+[
+ {
+  "pergunta": "quanto custa a consulta com especialista?",
+  "fonte": "preco-consulta",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "o retorno é gratuito?",
+  "fonte": "retorno",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "aceitam cartão de crédito?",
+  "fonte": "pagamento",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "quais convênios vocês atendem?",
+  "fonte": "convenios",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "a clínica funciona aos sábados?",
+  "fonte": "horario",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "tem estacionamento?",
+  "fonte": "estacionamento",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "o prédio tem elevador?",
+  "fonte": "acessibilidade",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "qual a tolerância de atraso em minutos?",
+  "fonte": "atraso",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "o que trazer na primeira visita?",
+  "fonte": "primeira-visita",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "precisa de jejum para coleta de sangue?",
+  "fonte": "exame-sangue",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "em quantos dias os laudos ficam prontos?",
+  "fonte": "resultado-exames",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "como é o preparo do ultrassom abdominal?",
+  "fonte": "ultrassom",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "vocês aplicam vacinas de gripe?",
+  "fonte": "vacinas",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "como faço a renovação de receita?",
+  "fonte": "receita",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "quanto custa a teleconsulta por vídeo?",
+  "fonte": "teleconsulta",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "em que dias a dermatologista atende?",
+  "fonte": "dermatologia",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "quanto dura a sessão com a nutricionista?",
+  "fonte": "nutricao",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "a fisioterapia trata dores no joelho?",
+  "fonte": "fisioterapia",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "quantas horas o curativo precisa ficar seco?",
+  "fonte": "pos-procedimento",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "posso entrar com acompanhante no consultório?",
+  "fonte": "acompanhante",
+  "tipo": "literal"
+ },
+ {
+  "pergunta": "dá pra parcelar?",
+  "fonte": "pagamento",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "meu plano de saúde é outro, consigo reembolso?",
+  "fonte": "convenios",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "vocês abrem no domingo?",
+  "fonte": "horario",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "onde vocês ficam?",
+  "fonte": "endereco",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "onde deixo o carro?",
+  "fonte": "estacionamento",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "minha mãe é cadeirante, ela consegue subir?",
+  "fonte": "acessibilidade",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "não vou conseguir ir amanhã, pago multa?",
+  "fonte": "cancelamento",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "tô preso no trânsito, ainda me atendem?",
+  "fonte": "atraso",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "minha filha de 16 pode ir sozinha?",
+  "fonte": "menores",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "posso tomar café antes de tirar sangue?",
+  "fonte": "exame-sangue",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "onde vejo o que deu nos meus exames?",
+  "fonte": "resultado-exames",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "quero checar o coração, demora?",
+  "fonte": "eletro",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "acabou meu remédio de pressão, preciso de outra prescrição",
+  "fonte": "receita",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "preciso de um papel pra justificar a falta no trabalho",
+  "fonte": "atestado",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "consigo falar com o médico sem sair de casa?",
+  "fonte": "teleconsulta",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "estou com um aperto forte no peito",
+  "fonte": "emergencia",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "meu bebê está com febre, tem médico de criança?",
+  "fonte": "pediatria",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "estou perdendo muito cabelo",
+  "fonte": "dermatologia",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "ando muito ansiosa, queria fazer terapia",
+  "fonte": "psicologia",
+  "tipo": "parafrase"
+ },
+ {
+  "pergunta": "quero que apaguem minhas informações do sistema",
+  "fonte": "privacidade",
+  "tipo": "parafrase"
+ }
+]

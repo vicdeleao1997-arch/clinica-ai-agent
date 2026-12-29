@@ -1,0 +1,122 @@
+[
+ {
+  "fonte": "preco-consulta",
+  "trecho": "A consulta com clínico geral custa 250 reais. Consulta com especialista custa 380 reais."
+ },
+ {
+  "fonte": "retorno",
+  "trecho": "O retorno é gratuito até 30 dias depois da consulta, para mostrar exames ou ajustar o tratamento."
+ },
+ {
+  "fonte": "pagamento",
+  "trecho": "Aceitamos Pix, cartão de débito e cartão de crédito em até 3 vezes sem juros. Não aceitamos cheque."
+ },
+ {
+  "fonte": "convenios",
+  "trecho": "Atendemos os convênios fictícios Saúde Azul e Vida Plena. Outros planos são atendidos como particular, com recibo para reembolso."
+ },
+ {
+  "fonte": "horario",
+  "trecho": "A clínica funciona de segunda a sexta das 8h às 19h e aos sábados das 9h às 13h. Fechamos aos domingos e feriados."
+ },
+ {
+  "fonte": "endereco",
+  "trecho": "Estamos na Rua das Acácias Fictícias, 100, no centro, ao lado da praça principal."
+ },
+ {
+  "fonte": "estacionamento",
+  "trecho": "Há estacionamento conveniado no prédio vizinho, com a primeira hora grátis para pacientes."
+ },
+ {
+  "fonte": "acessibilidade",
+  "trecho": "O prédio tem rampa, elevador e banheiro adaptado para cadeira de rodas."
+ },
+ {
+  "fonte": "cancelamento",
+  "trecho": "Cancelamentos e remarcações podem ser feitos sem custo até 24 horas antes. Depois disso, cobramos metade do valor."
+ },
+ {
+  "fonte": "atraso",
+  "trecho": "A tolerância é de 15 minutos. Passado esse tempo, o encaixe depende da agenda do dia."
+ },
+ {
+  "fonte": "primeira-visita",
+  "trecho": "Na primeira visita, traga documento com foto, carteirinha do convênio e a lista de remédios que você usa."
+ },
+ {
+  "fonte": "menores",
+  "trecho": "Menores de 18 anos precisam vir acompanhados pelo pai, pela mãe ou por um responsável legal."
+ },
+ {
+  "fonte": "exame-sangue",
+  "trecho": "A coleta de sangue é feita das 7h às 10h, por ordem de chegada. É preciso jejum de 8 horas; água está liberada."
+ },
+ {
+  "fonte": "resultado-exames",
+  "trecho": "Os laudos ficam prontos em 3 dias úteis e são enviados pelo portal do paciente."
+ },
+ {
+  "fonte": "ultrassom",
+  "trecho": "Para ultrassom abdominal, faça jejum de 6 horas e chegue com a bexiga cheia."
+ },
+ {
+  "fonte": "eletro",
+  "trecho": "O eletrocardiograma é feito na hora, não exige preparo e dura cerca de 10 minutos."
+ },
+ {
+  "fonte": "vacinas",
+  "trecho": "Aplicamos vacinas de gripe, hepatite B e tétano. Traga a caderneta de vacinação."
+ },
+ {
+  "fonte": "receita",
+  "trecho": "A renovação de receita de uso contínuo é feita pelo portal, desde que a última consulta tenha menos de 6 meses."
+ },
+ {
+  "fonte": "atestado",
+  "trecho": "O atestado médico só é emitido pelo profissional durante o atendimento. A recepção emite declaração de comparecimento."
+ },
+ {
+  "fonte": "teleconsulta",
+  "trecho": "A teleconsulta é feita por vídeo, custa 200 reais e o link chega por mensagem uma hora antes."
+ },
+ {
+  "fonte": "emergencia",
+  "trecho": "Não somos pronto-socorro. Em caso de dor no peito, falta de ar ou desmaio, ligue 192 ou vá ao hospital mais próximo."
+ },
+ {
+  "fonte": "dermatologia",
+  "trecho": "A dermatologista atende às terças e quintas. Ela trata acne, manchas, queda de cabelo e avalia pintas."
+ },
+ {
+  "fonte": "pediatria",
+  "trecho": "O pediatra atende às segundas e quartas, de recém-nascidos até 14 anos."
+ },
+ {
+  "fonte": "nutricao",
+  "trecho": "A nutricionista monta plano alimentar para emagrecimento, diabetes e ganho de massa. A sessão dura 50 minutos."
+ },
+ {
+  "fonte": "psicologia",
+  "trecho": "As sessões com a psicóloga são semanais, de 50 minutos, presenciais ou por vídeo."
+ },
+ {
+  "fonte": "fisioterapia",
+  "trecho": "A fisioterapia trata dores na coluna, joelho e ombro, com pacotes de 10 sessões."
+ },
+ {
+  "fonte": "pequenas-cirurgias",
+  "trecho": "Fazemos retirada de pintas e cistos com anestesia local. O paciente vai para casa no mesmo dia."
+ },
+ {
+  "fonte": "pos-procedimento",
+  "trecho": "Depois do procedimento, mantenha o curativo seco por 48 horas e evite esforço físico por 7 dias."
+ },
+ {
+  "fonte": "privacidade",
+  "trecho": "Os dados do paciente são protegidos conforme a LGPD. Para pedir cópia ou exclusão, escreva para a recepção."
+ },
+ {
+  "fonte": "acompanhante",
+  "trecho": "Cada paciente pode entrar no consultório com um acompanhante."
+ }
+]

@@ -1,0 +1,118 @@
+{
+  "quando": "2026-12-29T09:28:55-03:00",
+  "maquina": "Windows-11-10.0.26300-SP0",
+  "k": 3,
+  "trechos": 30,
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "postgres": "16.15",
+  "pgvector": "0.8.7",
+  "antes_palavra_chave": {
+    "total": {
+      "n": 40,
+      "acerto_1": 20,
+      "acerto_3": 25,
+      "mrr_3": 0.55
+    },
+    "literal": {
+      "n": 20,
+      "acerto_1": 18,
+      "acerto_3": 20,
+      "mrr_3": 0.942
+    },
+    "parafrase": {
+      "n": 20,
+      "acerto_1": 2,
+      "acerto_3": 5,
+      "mrr_3": 0.158
+    },
+    "mediana_ms": 0.21,
+    "fora_do_top": [
+      "dá pra parcelar?",
+      "vocês abrem no domingo?",
+      "onde vocês ficam?",
+      "onde deixo o carro?",
+      "minha mãe é cadeirante, ela consegue subir?",
+      "não vou conseguir ir amanhã, pago multa?",
+      "tô preso no trânsito, ainda me atendem?",
+      "minha filha de 16 pode ir sozinha?",
+      "onde vejo o que deu nos meus exames?",
+      "quero checar o coração, demora?",
+      "acabou meu remédio de pressão, preciso de outra prescrição",
+      "preciso de um papel pra justificar a falta no trabalho",
+      "consigo falar com o médico sem sair de casa?",
+      "meu bebê está com febre, tem médico de criança?",
+      "ando muito ansiosa, queria fazer terapia"
+    ]
+  },
+  "antes_hibrida_tf": {
+    "total": {
+      "n": 40,
+      "acerto_1": 20,
+      "acerto_3": 22,
+      "mrr_3": 0.525
+    },
+    "literal": {
+      "n": 20,
+      "acerto_1": 18,
+      "acerto_3": 19,
+      "mrr_3": 0.925
+    },
+    "parafrase": {
+      "n": 20,
+      "acerto_1": 2,
+      "acerto_3": 3,
+      "mrr_3": 0.125
+    },
+    "mediana_ms": 5.96,
+    "fora_do_top": [
+      "como é o preparo do ultrassom abdominal?",
+      "dá pra parcelar?",
+      "meu plano de saúde é outro, consigo reembolso?",
+      "vocês abrem no domingo?",
+      "onde vocês ficam?",
+      "onde deixo o carro?",
+      "minha mãe é cadeirante, ela consegue subir?",
+      "não vou conseguir ir amanhã, pago multa?",
+      "tô preso no trânsito, ainda me atendem?",
+      "minha filha de 16 pode ir sozinha?",
+      "onde vejo o que deu nos meus exames?",
+      "quero checar o coração, demora?",
+      "preciso de um papel pra justificar a falta no trabalho",
+      "consigo falar com o médico sem sair de casa?",
+      "estou com um aperto forte no peito",
+      "meu bebê está com febre, tem médico de criança?",
+      "ando muito ansiosa, queria fazer terapia",
+      "quero que apaguem minhas informações do sistema"
+    ]
+  },
+  "depois_pgvector": {
+    "total": {
+      "n": 40,
+      "acerto_1": 27,
+      "acerto_3": 33,
+      "mrr_3": 0.738
+    },
+    "literal": {
+      "n": 20,
+      "acerto_1": 18,
+      "acerto_3": 20,
+      "mrr_3": 0.942
+    },
+    "parafrase": {
+      "n": 20,
+      "acerto_1": 9,
+      "acerto_3": 13,
+      "mrr_3": 0.533
+    },
+    "mediana_ms": 4.37,
+    "fora_do_top": [
+      "dá pra parcelar?",
+      "onde vejo o que deu nos meus exames?",
+      "quero checar o coração, demora?",
+      "acabou meu remédio de pressão, preciso de outra prescrição",
+      "preciso de um papel pra justificar a falta no trabalho",
+      "consigo falar com o médico sem sair de casa?",
+      "ando muito ansiosa, queria fazer terapia"
+    ]
+  }
+}
