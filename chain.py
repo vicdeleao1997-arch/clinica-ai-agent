@@ -22,8 +22,10 @@ def modelo(texto: str) -> str:
     # Stub: trocar pela chamada real ao provedor.
     return f"[resposta baseada no contexto] {texto.splitlines()[0]}"
 
-def chain(pergunta: str) -> str:
-    return modelo(prompt(pergunta, retriever(pergunta)))
+def chain(pergunta: str) -> dict:
+    contexto = retriever(pergunta)
+    return {"resposta": modelo(prompt(pergunta, contexto)),
+            "fonte": "documento da clinica", "trecho": contexto}
 
 if __name__ == "__main__":
     print(chain("quanto custa a consulta?"))
