@@ -36,6 +36,7 @@ def chamar_modelo(pergunta: str, temperatura: float) -> str:
 
 
 @app.get("/saude")
+@app.get("/health")
 def saude() -> dict:
     return {"ok": True}
 

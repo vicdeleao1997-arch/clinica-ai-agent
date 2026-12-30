@@ -90,3 +90,15 @@ def test_evals_todos_verdes():
     import evals
     acertos, total = evals.rodar()
     assert acertos == total == 50
+
+
+def test_health_para_nuvem():
+    r = cliente.get("/health")
+    assert r.status_code == 200
+    assert r.json() == {"ok": True}
+
+
+def test_langchain_lcel_real():
+    from chain import construir_chain
+    resposta = construir_chain().invoke("quanto custa a consulta?")
+    assert isinstance(resposta, str) and resposta

@@ -19,7 +19,7 @@ Message -> FastAPI (validation 422, provider error 502, logs)
              |                      refused  -> human handoff
              '- anything else  -> human handoff
 ```
-The pause is a LangGraph `interrupt`. State lives in the checkpointer, so another process can approve later. A primary key on the slot stops double booking.
+Retrieval and answering run as a real LangChain LCEL chain (`langchain-core`, pieces linked with `|` in `chain.py`). The pause is a LangGraph `interrupt`. State lives in the checkpointer, so another process can approve later. A primary key on the slot stops double booking.
 
 ## Results
 Measured on 2026-12-29. Machine: Windows 11, Ryzen 7 5800X, 32 GB RAM, RTX 5060 Ti 8 GB, Python 3.12.
@@ -76,7 +76,9 @@ Optional settings:
 - `DATABASE_URL`: use your own Postgres with pgvector.
 - `OPENAI_API_KEY`: use the real model. Without it, answers are simulated and labelled as such.
 
-The key is read only from the environment. Tests and evals never use it. The Dockerfile has not been built on this machine.
+The key is read only from the environment. Tests and evals never use it.
+
+Cloud-ready: the Docker image reads the `PORT` injected by the cloud, exposes `/health` for health checks, and takes secrets from environment variables. `render.yaml` is a Render blueprint; the same image runs on Cloud Run, ECS/Fargate or Azure Container Apps. See [DEPLOY.md](DEPLOY.md).
 
 ## Files
 - `main.py`: API
@@ -84,7 +86,8 @@ The key is read only from the environment. Tests and evals never use it. The Doc
 - `busca_vetorial.py`, `schema.sql`: embeddings and pgvector
 - `modelo.py`, `medir_modelo.py`: model client and call measurement
 - `medir_busca.py`, `dados/`: search measurement and its data
-- `rag.py`, `chain.py`: chunking, keyword search and RAG chain
+- `rag.py`, `chain.py`: chunking, keyword search and the LangChain LCEL RAG chain
+- `render.yaml`, `DEPLOY.md`: cloud deploy blueprint and rules
 - `supervisor.py`, `agent.py`, `gateway.py`: routing, first version of the booking agent, and the gateway
 - `evals.py`, `test_*.py`: evals and tests
 - `demo/gravar.py`: runs the demo commands and renders the video

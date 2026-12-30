@@ -1,4 +1,4 @@
-"""RAG em fila: retriever -> prompt -> modelo.
+"""LangChain (LCEL): retriever -> prompt -> modelo -> parser.
 
 BUSCA=pgvector usa embedding real e Postgres (busca_vetorial.py) sobre
 dados/documentos.json. Sem isso, busca por palavra-chave no DOC_CLINICA.
@@ -6,6 +6,10 @@ Com OPENAI_API_KEY o modelo e real; sem chave, resposta simulada e rotulada.
 """
 import os
 from functools import lru_cache
+
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 
 from modelo import chamar_modelo_real, tem_chave
 from rag import buscar, chunk_text
@@ -38,9 +42,26 @@ def modelo(texto: str) -> str:
         return chamar_modelo_real(texto)
     return f"[resposta simulada] {texto.splitlines()[0]}"
 
+PROMPT = ChatPromptTemplate.from_template(
+    "Contexto: {contexto}\nPergunta: {pergunta}\n"
+    "Responda so com o contexto. Se nao estiver no contexto, diga que nao sabe."
+)
+
+
+def construir_chain():
+    """Chain LCEL real: as pecas se ligam com o operador |."""
+    return (
+        {"contexto": RunnableLambda(lambda q: retriever(q)[1]),
+         "pergunta": RunnablePassthrough()}
+        | PROMPT
+        | RunnableLambda(lambda mensagens: modelo(mensagens.to_string()))
+        | StrOutputParser()
+    )
+
+
 def chain(pergunta: str) -> dict:
     fonte, contexto = retriever(pergunta)
-    return {"resposta": modelo(prompt(pergunta, contexto)),
+    return {"resposta": construir_chain().invoke(pergunta),
             "fonte": fonte, "trecho": contexto}
 
 if __name__ == "__main__":
